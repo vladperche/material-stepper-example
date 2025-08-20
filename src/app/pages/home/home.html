@@ -1,0 +1,53 @@
+<mat-stepper linear #stepper>
+    <mat-step [stepControl]="firstForm" label="Cadastro" state="person">
+        
+        <form [formGroup]="firstForm">
+            <mat-form-field>
+                <mat-label>Nome</mat-label>
+                <input matInput formControlName="firstName">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Sobrenome</mat-label>
+                <input matInput formControlName="lastName">
+            </mat-form-field>
+        </form>
+        <div>
+            <button matButton matStepperNext>Próximo</button>
+        </div>
+    </mat-step>
+    <mat-step [stepControl]="secondForm" state="phone">
+        <ng-template matStepLabel>Contato</ng-template>
+        <form [formGroup]="secondForm">
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Phone</mat-label>
+                <input matInput formControlName="phone">
+            </mat-form-field>
+        </form>
+        <div>
+            <button matButton matStepperPrevious>Anterior</button>
+            <button matButton matStepperNext>Próximo</button>
+        </div>
+    </mat-step>
+    <mat-step state="check">
+        <ng-template matStepLabel>Confirmação</ng-template>
+        <div>
+            <button matButton matStepperPrevious>Anterior</button>
+            <button matButton (click)="stepper.reset()">Reiniciar</button>
+        </div>
+    </mat-step>
+
+    <!-- Icon Override -->
+    <ng-template matStepperIcon="person">
+        <mat-icon>badge</mat-icon>
+    </ng-template>
+    <ng-template matStepperIcon="phone">
+        <mat-icon>call</mat-icon>
+    </ng-template>
+    <ng-template matStepperIcon="check">
+        <mat-icon>gpp_good</mat-icon>
+    </ng-template>
+</mat-stepper>
